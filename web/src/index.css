@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+
+/*
+ * The desk of someone checking receipts: ballpoint blue is what you do, highlighter is what to look at,
+ * red pencil is what won't be paid, and the green stamp is what is settled.
+ */
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  --color-ink: #17212b;
+  --color-ink-soft: #4d5a67;
+  --color-desk: #e8edf1;
+  --color-sheet: #ffffff;
+  --color-line: #cbd4dc;
+  --color-line-strong: #7b8895;
+
+  --color-pen: #1f3fa8;
+  --color-pen-dark: #172f80;
+  --color-pen-wash: #e6ebfa;
+  --color-marker: #ffe14d;
+  --color-marker-wash: #fff6c7;
+  --color-pencil: #b3261e;
+  --color-pencil-wash: #fbe9e7;
+  --color-stamp: #17663f;
+  --color-stamp-wash: #e0f2e8;
+
+  --radius-control: 6px;
+  --radius-sheet: 10px;
+}
+
+@layer base {
+  html {
+    background: var(--color-desk);
+    color: var(--color-ink);
+    accent-color: var(--color-pen);
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pen);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* A stroke of highlighter: uneven on purpose, and drawn from left to right when it appears. */
+@utility marked {
+  background: linear-gradient(100deg, transparent 0.5%, var(--color-marker) 2.5%, var(--color-marker) 97%, transparent 99.5%) no-repeat 0 58% / 100% 72%;
+  animation: mark 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Amounts line up in columns. The font's tabular figures are wide, so they sit a little closer. */
+@utility figures {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+@utility struck {
+  text-decoration: line-through 2px var(--color-pencil);
+  text-decoration-skip-ink: none;
+}
+
+@keyframes mark {
+  from {
+    background-size: 0 72%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
