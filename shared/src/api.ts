@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { CATEGORIES, cents, isoDate, KEY_FIELDS, ROLES, type Receipt, type Role, type TripStatus } from './domain.ts';
+import { CATEGORIES, cents, isoDate, KEY_FIELDS, type Receipt, type TripStatus } from './domain.ts';
+import type { Person } from './people.ts';
 
 /** What travels between the browser and the server. */
 
-export const roleBody = z.object({ role: z.enum(ROLES) });
+export const signInBody = z.object({ email: z.string().trim().toLowerCase().max(120), password: z.string().max(200) });
 
 export const addReceiptBody = z.union([
   z.object({ sampleId: z.string().min(1).max(40) }),
@@ -28,7 +29,7 @@ export const decisionBody = z.discriminatedUnion('decision', [
   z.object({ decision: z.literal('return'), note: z.string().trim().min(3).max(300) }),
 ]);
 
-export type RoleBody = z.infer<typeof roleBody>;
+export type SignInBody = z.infer<typeof signInBody>;
 export type AddReceiptBody = z.infer<typeof addReceiptBody>;
 export type EditReceiptBody = z.infer<typeof editReceiptBody>;
 export type DecisionBody = z.infer<typeof decisionBody>;
@@ -41,8 +42,8 @@ export interface ReadingStep {
 }
 
 export interface ReadingTrace {
-  /** `placeholder` is written by hand until a real run replaces it, and the screen says so. */
-  source: 'live' | 'recorded' | 'placeholder';
+  /** `simulated` is written by hand for the demo, and the screen says so. */
+  source: 'live' | 'recorded' | 'simulated';
   steps: ReadingStep[];
 }
 
@@ -79,8 +80,13 @@ export interface SampleView {
 }
 
 export interface AppState {
-  role: Role;
+  user: Person;
   liveReading: boolean;
   trips: TripView[];
   samples: SampleView[];
+}
+
+/** What `/state` answers before signing in. */
+export interface SignedOut {
+  user: null;
 }

@@ -1,6 +1,7 @@
 import type { AddReceiptBody, SampleView } from '@demo/shared';
-import { ImageUp, Plus } from 'lucide-react';
+import { ImageUp } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { Button, Dialog } from '../plano/index.ts';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -13,7 +14,16 @@ const toBase64 = (file: File) =>
     reader.readAsDataURL(file);
   });
 
-export function AddReceipt({ samples, liveReading, busy, onAdd }: { samples: SampleView[]; liveReading: boolean; busy: boolean; onAdd: (body: AddReceiptBody) => void }) {
+interface Props {
+  open: boolean;
+  samples: SampleView[];
+  liveReading: boolean;
+  busy: boolean;
+  onAdd: (body: AddReceiptBody) => void;
+  onClose: () => void;
+}
+
+export function AddReceipt({ open, samples, liveReading, busy, onAdd, onClose }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -27,38 +37,37 @@ export function AddReceipt({ samples, liveReading, busy, onAdd }: { samples: Sam
   }
 
   return (
-    <section aria-labelledby="add-title" className="border-t border-line px-4 pt-5 pb-4">
-      <h3 id="add-title" className="font-semibold">
-        Add a receipt
-      </h3>
-      <ul className="mt-2">
+    <Dialog open={open} side="wide" title="Add a receipt" onClose={onClose}>
+      <p className="-mt-3 mb-5 text-ink-soft">Pick one of the sample photos. Each one gives the policy something different to check.</p>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {samples.map((s) => (
           <li key={s.id}>
             <button
               type="button"
               disabled={busy}
               onClick={() => onAdd({ sampleId: s.id })}
-              className="group flex min-h-14 w-full items-center gap-3 rounded-control py-1 text-left transition-colors duration-150 disabled:cursor-wait"
+              className="group block w-full overflow-hidden rounded-control border border-line text-left transition-colors duration-150 hover:border-accent disabled:cursor-wait"
             >
-              <img src={s.imageUrl} alt="" width={36} height={44} className="h-11 w-9 rounded-[3px] object-cover" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold group-hover:text-pen">{s.label}</span>
+              <span className="block h-32 overflow-hidden bg-deep">
+                <img src={s.imageUrl} alt="" className="size-full object-cover object-top transition-transform duration-300 ease-settle group-hover:scale-[1.04]" />
+              </span>
+              <span className="block px-3 py-2.5">
+                <span className="block text-sm font-semibold">{s.label}</span>
                 <span className="block text-sm text-ink-soft">{s.hint}</span>
               </span>
-              <Plus size={18} aria-hidden className="mr-1 text-pen" />
             </button>
           </li>
         ))}
       </ul>
       {liveReading && (
-        <>
+        <div className="mt-5">
           <input ref={input} type="file" accept={TYPES.join(',')} className="sr-only" tabIndex={-1} aria-label="Receipt photo" onChange={(e) => void upload(e.target.files?.[0]).then(() => input.current && (input.current.value = ''))} />
-          <button type="button" disabled={busy} onClick={() => input.current?.click()} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-pen">
+          <Button disabled={busy} onClick={() => input.current?.click()}>
             <ImageUp size={18} aria-hidden /> {busy ? 'Reading the photo…' : 'Upload your own photo'}
-          </button>
-          {problem && <p className="mt-1 text-sm text-pencil">{problem}</p>}
-        </>
+          </Button>
+          {problem && <p className="mt-2 text-sm text-bad">{problem}</p>}
+        </div>
       )}
-    </section>
+    </Dialog>
   );
 }

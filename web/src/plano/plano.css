@@ -1,0 +1,186 @@
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/sometype-mono';
+
+/*
+ * Plano: one drawing set, one sheet per app.
+ * Everything here is shared. An app only chooses its theme, which sets five colors (see the end of the file).
+ */
+@theme {
+  --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Sometype Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #15191d;
+  --color-ink-soft: #525c65;
+  --color-canvas: #eff2f3;
+  --color-surface: #ffffff;
+  --color-line: #d8dee2;
+  --color-line-strong: #7f8a94;
+
+  /* Meaning, never decoration. */
+  --color-good: #17663f;
+  --color-good-wash: #e0f1e7;
+  --color-bad: #b3261e;
+  --color-bad-wash: #fbe9e7;
+  --color-mark: #ffe14d;
+  --color-mark-wash: #fff5bf;
+
+  /* Set by the theme. */
+  --color-deep: #14181c;
+  --color-accent: #2b3a47;
+  --color-accent-strong: #15191d;
+  --color-accent-wash: #e6eaed;
+  --color-spark: #8fd3f2;
+  --color-deep-line: #ffffff33;
+  --color-deep-raised: #ffffff1a;
+  --color-on-deep: #ffffff;
+  --color-on-deep-soft: #c5cdd2;
+
+  --radius-mark: 4px;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+
+  --shadow-lifted: 0 1px 2px rgb(21 25 29 / 0.08), 0 12px 32px -12px rgb(21 25 29 / 0.28);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    accent-color: var(--color-accent);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .on-deep :focus-visible {
+    outline-color: var(--color-spark);
+  }
+  button:not(:disabled),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  dialog::backdrop {
+    background: rgb(21 25 29 / 0.55);
+  }
+}
+
+/* Titles and the figures that matter: the same family, drawn wide. */
+@utility wide {
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The drafting grid. Only on `deep`, behind titles. */
+@utility drafting {
+  background-image: linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Amounts and counts, so columns line up. */
+@utility figures {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Content that arrives: one short rise, used once per screen. */
+@utility arrive {
+  animation: arrive 420ms var(--ease-settle) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* A rubber stamp coming down on the paper. */
+@utility stamped {
+  animation: stamped 360ms var(--ease-settle) backwards 120ms;
+}
+
+@keyframes stamped {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@utility slide-in {
+  animation: slide-in 320ms var(--ease-settle);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(64px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Themes. `deep` is the cover, `accent` is what you act on, `spark` is the one bright note on the cover. */
+[data-theme='expenses'] {
+  --color-deep: #0e3a2f;
+  --color-accent: #11654e;
+  --color-accent-strong: #0b4a39;
+  --color-accent-wash: #e0efe9;
+  --color-spark: #ffe14d;
+  --color-on-deep-soft: #b9d0c7;
+}
+[data-theme='indicators'] {
+  --color-deep: #142a52;
+  --color-accent: #2450ab;
+  --color-accent-strong: #193c85;
+  --color-accent-wash: #e5ecfa;
+  --color-spark: #ff9a6b;
+  --color-on-deep-soft: #bccae6;
+}
+[data-theme='timesheets'] {
+  --color-deep: #4d2412;
+  --color-accent: #9c410f;
+  --color-accent-strong: #75300a;
+  --color-accent-wash: #fbeade;
+  --color-spark: #ffc163;
+  --color-on-deep-soft: #e3c6b6;
+}
+[data-theme='assistant'] {
+  --color-deep: #4a1427;
+  --color-accent: #a3264c;
+  --color-accent-strong: #7c1a38;
+  --color-accent-wash: #fbe6ec;
+  --color-spark: #ffa9b8;
+  --color-on-deep-soft: #e2bfca;
+}
+[data-theme='portfolio'] {
+  --color-deep: #14181c;
+  --color-accent: #2b3a47;
+  --color-accent-strong: #15191d;
+  --color-accent-wash: #e6eaed;
+  --color-spark: #8fd3f2;
+  --color-on-deep-soft: #c5cdd2;
+}

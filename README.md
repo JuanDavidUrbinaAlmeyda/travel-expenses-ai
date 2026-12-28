@@ -2,7 +2,9 @@
 
 A small full-stack demo. An employee adds a photo of a receipt, a model reads it, a policy decides what can be reimbursed, and an approver signs off.
 
-![An open receipt with a deducted item, next to the trip's receipts and totals](docs/screenshot.png)
+![An approved trip: receipts grouped by day, next to the stamped settlement](docs/trip.png)
+
+![A receipt photo with the fields that were read highlighted, next to the form to correct them](docs/receipt.png)
 
 ## The problem
 
@@ -27,7 +29,8 @@ web (React)  ──▶  api (Fastify)  ──▶  PostgreSQL
 - **The model reads, the code decides.** Rules are predictable, testable and easy to explain to the person whose expense was cut. The model labels an item as alcohol; the policy decides that alcohol is not paid.
 - **Two models instead of one.** Most receipts are easy, so the cheaper model goes first. The cost is that a confident mistake by the first model is not read again.
 - **The same rules on both sides.** The browser runs them for instant feedback. The server's result is the one that counts.
-- **A sandbox per visitor instead of accounts.** Everyone gets a private copy of the data for up to 24 hours. The role switch replaces a login, and the server still enforces what each role can do. A real product would need real authentication.
+- **Real sessions, public accounts.** Passwords are hashed with scrypt, the session lives in an httpOnly cookie, the database only stores the cookie's hash, and five failed attempts close the door for five minutes. The demo password is shown on the sign-in page on purpose. A real product would also need password recovery and user management.
+- **A sandbox per browser.** Everyone gets a private copy of the data for up to 24 hours. It outlives the session, so one visitor can submit a trip as the employee and approve it as the approver.
 - **One request at a time per trip.** Each change locks the trip's row, so a double click or two open tabs cannot submit or approve it twice.
 - **An embedded database on a laptop.** PGlite runs PostgreSQL inside the process, so there is nothing to install. With `DATABASE_URL` the app uses a PostgreSQL server.
 
@@ -40,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The samples work without any key.
+Open http://localhost:5173 and pick an account. The samples work without any key.
 
 To read your own receipts, copy `.env.example` to `.env`, set `LIVE_READING=true` and add an Anthropic API key. Each reading makes one or two paid API calls.
 
@@ -54,7 +57,11 @@ The browser tests need `npx playwright install chromium` once, or `PW_CHANNEL=ch
 
 ## Sample data
 
-The company, people, merchants and receipts are invented, and the photos are drawn by `api/scripts/make-receipts.ts`. The sample readings are placeholders written by hand for now, and the app says so on each receipt. `npm run readings:record -w api` replaces them with results from the real models.
+The company, people, merchants and receipts are invented, and the photos are drawn by `api/scripts/make-receipts.ts`. The sample readings are simulated: they were written by hand, and the app says so on each receipt. The code that calls Claude is covered by tests with a fake client, but it hasn't been run against the real API yet. `npm run readings:record -w api` replaces them with results from the real models.
+
+## Design
+
+The screens use Plano, a small design system I made for my portfolio demos. `web/src/plano` is a copy of it, so this repository runs on its own. What is specific to this app, like the printed settlement and the highlighter over the photo, lives outside that folder.
 
 ## Stack
 

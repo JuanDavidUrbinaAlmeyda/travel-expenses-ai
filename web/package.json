@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@demo/shared": "^1.0.0",
-    "@fontsource-variable/public-sans": "^6.0.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "@fontsource-variable/sometype-mono": "^6.0.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0"
   }
 }

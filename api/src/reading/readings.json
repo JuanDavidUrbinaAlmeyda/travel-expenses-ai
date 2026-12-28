@@ -27,7 +27,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -54,7 +54,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -91,7 +91,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -128,7 +128,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -160,7 +160,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -187,7 +187,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -208,7 +208,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -240,7 +240,7 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
       "steps": []
     }
   },
@@ -272,7 +272,248 @@
       }
     },
     "trace": {
-      "source": "placeholder",
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "prints": {
+    "reading": {
+      "legible": true,
+      "merchant": "Inkwell Print Shop",
+      "date": "2026-03-04",
+      "total": 2250,
+      "number": "IP-3380",
+      "category": "supplies",
+      "items": [
+        {
+          "description": "A1 site plans x3",
+          "amount": 1800,
+          "kind": "standard"
+        },
+        {
+          "description": "Lamination",
+          "amount": 270,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "chicago-train": {
+    "reading": {
+      "legible": true,
+      "merchant": "Lakefront Rail",
+      "date": "2026-01-20",
+      "total": 3200,
+      "number": "LR-90417",
+      "category": "transport",
+      "items": [
+        {
+          "description": "Airport return ticket",
+          "amount": 3200,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "chicago-hotel": {
+    "reading": {
+      "legible": true,
+      "merchant": "Hotel Marquette Row",
+      "date": "2026-01-22",
+      "total": 35600,
+      "number": "MR-1187",
+      "category": "lodging",
+      "items": [
+        {
+          "description": "Room 508, 2 nights",
+          "amount": 31200,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "portland-ride": {
+    "reading": {
+      "legible": true,
+      "merchant": "Fern City Rides",
+      "date": "2026-02-09",
+      "total": 2640,
+      "number": "FC-2093",
+      "category": "transport",
+      "items": [
+        {
+          "description": "Ride, 9.4 miles",
+          "amount": 2240,
+          "kind": "standard"
+        },
+        {
+          "description": "Booking fee",
+          "amount": 400,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "portland-lunch": {
+    "reading": {
+      "legible": true,
+      "merchant": "Little Cedar Deli",
+      "date": "2026-02-17",
+      "total": 1480,
+      "number": "0417",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Soup and sandwich",
+          "amount": 1150,
+          "kind": "standard"
+        },
+        {
+          "description": "Lemonade",
+          "amount": 330,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "austin-hotel": {
+    "reading": {
+      "legible": true,
+      "merchant": "Bluebonnet Lodge",
+      "date": "2026-02-12",
+      "total": 29800,
+      "number": "BL-6652",
+      "category": "lodging",
+      "items": [
+        {
+          "description": "Room 12, 2 nights",
+          "amount": 26200,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "boise-hotel": {
+    "reading": {
+      "legible": true,
+      "merchant": "Sawtooth Station Inn",
+      "date": "2026-03-11",
+      "total": 14600,
+      "number": "SS-3047",
+      "category": "lodging",
+      "items": [
+        {
+          "description": "Room 204, 1 night",
+          "amount": 12900,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
+      "steps": []
+    }
+  },
+  "boise-dinner": {
+    "reading": {
+      "legible": true,
+      "merchant": "The Copper Kettle",
+      "date": "2026-03-10",
+      "total": 8950,
+      "number": "CK-0772",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Ribeye steak",
+          "amount": 4600,
+          "kind": "standard"
+        },
+        {
+          "description": "Roast vegetables",
+          "amount": 1450,
+          "kind": "standard"
+        },
+        {
+          "description": "Draft beer x2",
+          "amount": 1600,
+          "kind": "alcohol"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "simulated",
       "steps": []
     }
   }
