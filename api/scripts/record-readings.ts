@@ -1,11 +1,15 @@
 /**
  * Reads every sample receipt with the real models and saves the results the public demo shows.
- * It makes paid API calls: `npm run readings:record -w api`, with ANTHROPIC_API_KEY set.
+ * It makes paid API calls: `npm run readings:record -w api`, with ANTHROPIC_API_KEY set or in .env.
  */
+import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { claudeReader } from '../src/reading/claude.ts';
 import type { ReadingResult } from '../src/reading/reader.ts';
+
+const env = path.resolve(import.meta.dirname, '../../.env');
+if (existsSync(env)) process.loadEnvFile(env);
 
 const samples = path.resolve(import.meta.dirname, '../../web/public/samples');
 const output = path.resolve(import.meta.dirname, '../src/reading/readings.json');
