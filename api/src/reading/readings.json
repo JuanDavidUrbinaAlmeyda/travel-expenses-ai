@@ -1,0 +1,279 @@
+{
+  "taxi": {
+    "reading": {
+      "legible": true,
+      "merchant": "Blue Spruce Cabs",
+      "date": "2026-03-03",
+      "total": 1850,
+      "number": "T-58821",
+      "category": "transport",
+      "items": [
+        {
+          "description": "Airport to downtown",
+          "amount": 1600,
+          "kind": "standard"
+        },
+        {
+          "description": "Airport fee",
+          "amount": 250,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "hotel": {
+    "reading": {
+      "legible": true,
+      "merchant": "The Quaking Aspen Inn",
+      "date": "2026-03-05",
+      "total": 21200,
+      "number": "F-220917",
+      "category": "lodging",
+      "items": [
+        {
+          "description": "Room 311, 1 night",
+          "amount": 18400,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.55
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "dinner": {
+    "reading": {
+      "legible": true,
+      "merchant": "Harbor Lantern Grill",
+      "date": "2026-03-04",
+      "total": 6400,
+      "number": "A-1043",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Grilled trout",
+          "amount": 3200,
+          "kind": "standard"
+        },
+        {
+          "description": "Side salad",
+          "amount": 950,
+          "kind": "standard"
+        },
+        {
+          "description": "House red wine x2",
+          "amount": 1400,
+          "kind": "alcohol"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "dinner-again": {
+    "reading": {
+      "legible": true,
+      "merchant": "Harbor Lantern Grill",
+      "date": "2026-03-04",
+      "total": 6400,
+      "number": "A-1043",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Grilled trout",
+          "amount": 3200,
+          "kind": "standard"
+        },
+        {
+          "description": "Side salad",
+          "amount": 950,
+          "kind": "standard"
+        },
+        {
+          "description": "House red wine x2",
+          "amount": 1400,
+          "kind": "alcohol"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "lunch": {
+    "reading": {
+      "legible": true,
+      "merchant": "Bean & Barrow Cafe",
+      "date": "2026-03-04",
+      "total": 1640,
+      "number": "009314",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Turkey sandwich",
+          "amount": 1125,
+          "kind": "standard"
+        },
+        {
+          "description": "Iced tea",
+          "amount": 375,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "parking": {
+    "reading": {
+      "legible": true,
+      "merchant": "Mile Post Parking",
+      "date": "2026-03-09",
+      "total": 2400,
+      "number": "P-7705",
+      "category": "parking",
+      "items": [
+        {
+          "description": "Parking, 6 hours",
+          "amount": 2400,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "faded": {
+    "reading": {
+      "legible": false,
+      "merchant": null,
+      "date": null,
+      "total": null,
+      "number": null,
+      "category": "other",
+      "items": [],
+      "confidence": {
+        "merchant": 0.2,
+        "date": 0.1,
+        "total": 0.1,
+        "number": 0.1
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "fuel": {
+    "reading": {
+      "legible": true,
+      "merchant": "Prairie Dog Fuel Stop",
+      "date": "2026-02-11",
+      "total": 3850,
+      "number": "G-41190",
+      "category": "transport",
+      "items": [
+        {
+          "description": "Regular, 11.2 gal",
+          "amount": 3640,
+          "kind": "standard"
+        },
+        {
+          "description": "Mints",
+          "amount": 210,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  },
+  "breakfast": {
+    "reading": {
+      "legible": true,
+      "merchant": "Sunny Side Counter",
+      "date": "2026-02-11",
+      "total": 1732,
+      "number": "2281",
+      "category": "meal",
+      "items": [
+        {
+          "description": "Breakfast tacos",
+          "amount": 1200,
+          "kind": "standard"
+        },
+        {
+          "description": "Coffee",
+          "amount": 400,
+          "kind": "standard"
+        }
+      ],
+      "confidence": {
+        "merchant": 0.98,
+        "date": 0.97,
+        "total": 0.99,
+        "number": 0.96
+      }
+    },
+    "trace": {
+      "source": "placeholder",
+      "steps": []
+    }
+  }
+}

@@ -98,7 +98,7 @@ await mkdir(OUT, { recursive: true });
 await Promise.all(
   DRAWINGS.map(async (d) => {
     const { height, body } = paper(d);
-    const H = Math.max(height + 100, 760);
+    const H = height + 80;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
       <defs>
         <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${d.faded ? '#e4dfd2' : '#fbfaf5'}"/><stop offset=".55" stop-color="${d.faded ? '#dcd6c7' : '#f3f1e9'}"/><stop offset="1" stop-color="${d.faded ? '#d6cfbe' : '#e6e2d6'}"/></linearGradient>
